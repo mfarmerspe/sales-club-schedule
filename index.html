@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UVU Sales Club · Spring 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#185C33;--wolverine:#008A40;--warm:#F2F0EB;--line:#e3e0d6;--ink:#20211f;--muted:#6b6a64;--gold:#BA7517;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--ink);font-family:'Barlow',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:18px 16px 28px}
+  .hero{background:var(--green);color:#fff;border-radius:14px;padding:20px 22px;text-align:center}
+  .hero h1{margin:0;font-size:28px;font-weight:700}
+  .hero p{margin:6px 0 0;font-size:16px;color:#d6e5db}
+  .groupme{display:inline-block;margin-top:14px;background:#fff;color:var(--green);padding:11px 20px;border-radius:9px;font-size:17px;font-weight:700;text-decoration:none}
+  .groupme:hover{opacity:.9}
+  .groupme:focus-visible{outline:3px solid #e8b35c;outline-offset:3px}
+  h2{color:var(--green);font-size:22px;margin:26px 0 4px}
+  .note{color:var(--muted);font-size:15px;margin:0 0 12px;line-height:1.45}
+  .note a{color:var(--wolverine);font-weight:600}
+  .sched{display:grid;gap:8px}
+  .row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:62px}
+  .row .date{font-weight:700;color:var(--green);font-size:15px;line-height:1.2}
+  .row .date span{display:block;font-weight:500;color:var(--muted);font-size:13px}
+  .row .who{font-size:16px;line-height:1.35}
+  .row .who strong{font-weight:700}
+  .row .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .row .logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .row.tbd .who{color:var(--muted);font-style:italic}
+  .row.off{background:transparent;border-style:dashed;color:var(--muted)}
+  .row.off .date{color:var(--muted)}
+  .row.off .who{font-style:italic}
+  .row.next{border:2px solid var(--wolverine);box-shadow:0 2px 10px rgba(0,88,61,.12)}
+  .row.next .date::after{content:"NEXT UP";display:block;margin-top:4px;font-size:11px;letter-spacing:.06em;color:#fff;background:var(--wolverine);border-radius:4px;padding:1px 6px;width:max-content}
+  .row.past{opacity:.5}
+  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#fff8ec;color:#7a4d0c;border:1px dashed #e5c58d;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+  .fall{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:110px}
+  .card .d{font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+  .card .t{font-size:15.5px;font-weight:600;line-height:1.3}
+  .card .s{font-size:14px;color:var(--muted);line-height:1.35}
+  /* logo sizing and crops (same as the program calendar) */
+  img.lg{display:block;height:auto;max-width:100%}
+  .crop{overflow:hidden;border-radius:6px;display:flex;align-items:flex-start}
+  .adobe{width:120px;height:35px}.adobe img{width:120px}
+  .adp{width:115px;height:46px}.adp img{width:115px}
+  .bamboohr{width:172px;height:32px}.bamboohr img{width:172px;transform:translateY(-5%)}
+  .revblack{width:170px;height:44px;background:#000}.revblack img{width:200px;max-width:none;flex-shrink:0;transform:translate(-15px,-78px)}
+  .involve{width:120px;aspect-ratio:100/64.4}.involve img{width:100%;flex-shrink:0;transform:translateY(-19.6%)}
+  .foot{margin-top:22px;font-size:13.5px;color:var(--muted);text-align:center}
+  @media (max-width:560px){.row{grid-template-columns:78px 1fr;gap:10px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>UVU Sales Club · Spring 2027</h1>
+    <p>Tuesdays, 4:00–5:00 pm · KB 202 (second floor of Keller, around the corner from advising) · Free food</p>
+    <a class="groupme" href="https://web.groupme.com/join_group/110700939/znhhsRJN" target="_blank" rel="noopener">Join the Sales Club GroupMe →</a>
+  </div>
+
+  <h2>Spring 2027 schedule</h2>
+  <p class="note">New guests are added as they're confirmed. Wesco's Salt Lake City sales team will also visit on a Tuesday in April (date to be announced). Full program calendar: <a href="https://sites.google.com/view/uvusalesteam/calendar" target="_blank" rel="noopener">sites.google.com/view/uvusalesteam/calendar</a></p>
+  <div class="sched" id="spring"></div>
+
+  <h2>Fall 2026 guests</h2>
+  <p class="note">A look at who came to Sales Club last semester.</p>
+  <div class="fall" id="fall"></div>
+
+  <p class="foot" id="updated"></p>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT HERE. Each meeting is one line. Leave "logo" empty for none.
+   type: "" (normal), "tbd" (guest not confirmed), "off" (no meeting)
+   ===================================================================== */
+const UPDATED = "December 18, 2026";
+
+const LOGOS = {
+  nwm:      '<img class="lg" style="width:150px" src="https://scaledagile.com/wp-content/uploads/2023/09/Northeastern-Mutual-Logo.png" alt="Northwestern Mutual">',
+  involve:  '<div class="crop involve"><img src="https://static.wixstatic.com/media/c3e727_6c38bccf5db844468eca75847a297bf8~mv2.png/v1/fit/w_2500,h_1330,al_c/c3e727_6c38bccf5db844468eca75847a297bf8~mv2.png" alt="Involve Financial"></div>',
+  fastenal: '<img class="lg" style="width:120px" src="https://upload.wikimedia.org/wikipedia/commons/2/21/Fastenal_logo.svg" alt="Fastenal">',
+  podium:   '<img class="lg" style="width:110px" src="https://www.freelogovectors.net/wp-content/uploads/2020/11/podium-logo.png" alt="Podium">',
+  wesco:    '<img class="lg" style="width:90px" src="https://upload.wikimedia.org/wikipedia/commons/b/b0/WESCO_International_logo.svg" alt="Wesco">',
+  adobe:    '<div class="crop adobe"><img src="https://news.adobe.com/news/2026/03/media_1981c80f47ab797d8a31ad439ea999afb95b040e7.png?width=750&format=png&optimize=medium" alt="Adobe"></div>',
+  adp:      '<div class="crop adp"><img src="https://in.adp.com/-/media/adpin/images/about-adp/press-centre/r9dit0ooa09hpszqxwcavp3adzz55d5.png?rev=fef38a2f767a450281aa4322eadea2e6&hash=C5E17E218138CFF5DB60A7B674435A3A" alt="ADP"></div>',
+  bamboohr: '<div class="crop bamboohr"><img src="https://www.bamboohr.com/integrations/listings/media_146c22e3946cbb8f21d0096e080a31afeb0d7c798.png?width=750&format=png&optimize=medium" alt="BambooHR"></div>',
+  leaseend: '<img class="lg" style="width:140px" src="https://www.leaseend.com/leaseend-com-images/lease-end-logo.png" alt="Lease End">',
+  revblack: '<div class="crop revblack"><img src="https://media.licdn.com/dms/image/v2/D4D0BAQGr9xB8rETx7w/company-logo_200_200/B4DZjCj1tTGgAU-/0/1755610832138/revblack_logo?e=2147483647&v=beta&t=-mRLP29RfSah_2jXC7re5Sab6CWZ6gaBAmD1P5eZ3t4" alt="RevBlack"></div>'
+};
+
+const SPRING = [
+  { date:"2027-01-12", type:"off", who:"No meeting (first week of classes)" },
+  { date:"2027-01-19", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-01-26", who:"Northwestern Mutual", logo:"nwm" },
+  { date:"2027-02-02", who:"Involve Financial", logo:"involve" },
+  { date:"2027-02-09", who:"Zachariah Lundberg, UVU alum", sub:"What working in international sales is like, and what he learned from his early wins and mistakes." },
+  { date:"2027-02-16", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-02-23", who:"Fastenal", logo:"fastenal", sub:"Same day as the B2B Sales Career Fair, 11:00 am–1:00 pm in KB 401." },
+  { date:"2027-03-02", who:"Podium", logo:"podium" },
+  { date:"2027-03-09", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-03-16", type:"off", who:"No meeting (Spring Break)" },
+  { date:"2027-03-23", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-03-30", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-04-06", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-04-13", type:"tbd", who:"Guest to be announced" },
+  { date:"2027-04-20", type:"tbd", who:"Guest to be announced", sub:"Last Sales Club meeting of the semester." }
+];
+
+const FALL = [
+  { d:"Sep 15", t:"Podium: Women in Sales panel", s:"Panel and networking at Podium HQ, Lehi", logo:"podium" },
+  { d:"Sep 22", t:"Adobe", s:"Creative problem-solving workshop", logo:"adobe" },
+  { d:"Sep 29", t:"Xan Marcucci", s:"“How to Land Your Dream Sales Job”" },
+  { d:"Oct 6",  t:"ADP", logo:"adp" },
+  { d:"Oct 20", t:"BambooHR", logo:"bamboohr" },
+  { d:"Nov 3",  t:"Trevor Gosar", s:"VP of Sales, Lease End", logo:"leaseend" },
+  { d:"Nov 10", t:"Inez Lund", s:"“A UVU Sales Student Success Story”" },
+  { d:"Nov 17", t:"RevBlack", logo:"revblack" }
+];
+/* ======================= END OF EDITABLE PART ======================= */
+
+const esc = s => String(s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver'}).format(new Date()); // YYYY-MM-DD
+const today = parts;
+const fmt = iso => { const d = new Date(iso+"T12:00:00Z");
+  return { md: d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}),
+           wd: d.toLocaleDateString('en-US',{weekday:'short',timeZone:'UTC'}) }; };
+const nextIdx = SPRING.findIndex(m => m.type !== "off" && m.date >= today);
+
+document.getElementById('spring').innerHTML = SPRING.map((m,i) => {
+  const f = fmt(m.date), cls = ['row'];
+  if (m.type) cls.push(m.type);
+  if (m.date < today) cls.push('past');
+  if (i === nextIdx) cls.push('next');
+  const logo = m.logo && LOGOS[m.logo] ? LOGOS[m.logo] : '';
+  const name = m.type ? esc(m.who) : '<strong>'+esc(m.who)+'</strong>';
+  return '<div class="'+cls.join(' ')+'"><div class="date">'+f.wd+', '+f.md+'</div>'
+    + '<div class="who"><div class="logo">'+logo+(logo && !m.type ? '' : '')+'<span>'+name+'</span></div>'
+    + (m.sub ? '<div class="sub">'+esc(m.sub)+'</div>' : '') + '</div></div>';
+}).join('');
+
+document.getElementById('fall').innerHTML = FALL.map(c =>
+  '<div class="card"><div class="d">'+esc(c.d)+'</div>'
+  + (c.logo && LOGOS[c.logo] ? LOGOS[c.logo] : '')
+  + '<div class="t">'+esc(c.t)+'</div>' + (c.s ? '<div class="s">'+esc(c.s)+'</div>' : '') + '</div>'
+).join('');
+
+document.getElementById('updated').textContent = 'Last updated ' + UPDATED + '.';
+</script>
+</body>
+</html>
