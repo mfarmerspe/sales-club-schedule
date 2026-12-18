@@ -1,32 +1,109 @@
-<div style="max-width: 900px; margin: 0 auto; padding: 20px 18px 8px 18px; font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;">
-    <h1 style="margin: 0px 0px 6px; color: #275d38; font-size: 1.9rem; text-align: center;">B2B Sales Career Fair: Extra Credit</h1>
-    <div style="border-radius: 10px; padding: 12px 14px; margin: 8px 0px 14px; background: #f7fbf8; border: 2px solid #275d38;">
-        <p style="margin: 0.2rem 0;"><strong>When:</strong> Tuesday, Feb 23, 11:00 a.m.&ndash;1:00 p.m.</p>
-        <p style="margin: 0.2rem 0;"><strong>Where:</strong> KB 401 (Keller Building, fourth floor)</p>
-        <p style="margin: 0.2rem 0;"><strong>What:</strong> An on-campus career fair just for professional sales. We expect at least 15 B2B sales employers, and every one of them is hiring for internships, part-time, and full-time roles.</p>
-        <p style="margin: 0.2rem 0px; text-align: center;"><span style="font-size: 18pt;"><strong>!!!!OPTIONAL: 10 POINTS OF EXTRA CREDIT!!!!</strong></span></p>
-    </div>
-    <figure style="margin: 12px 0 18px 0;"><img style="width: 100%; height: auto; border-radius: 10px; border: 1px solid #d6d6d6;" src="https://uvu.instructure.com/courses/655546/files/137123141/preview" alt="Keller Building at UVU, location of the B2B Sales Career Fair" data-api-endpoint="https://uvu.instructure.com/api/v1/courses/655546/files/137123141" data-api-returntype="File" /></figure>
-    <h2 style="margin-top: 12px; color: #275d38;">Employers signed up so far</h2>
-    <iframe style="width: 100%; height: 700px; border: 0; border-radius: 10px;" title="B2B Sales Career Fair employers" src="https://sales-club-schedule.vercel.app/career-fair.html" loading="lazy"></iframe>
-    <h2 style="margin-top: 16px; color: #275d38;">Assignment requirements</h2>
-    <ol style="margin-top: 0.2rem; padding-left: 1.2rem;">
-        <li>Talk with at least <strong>five different companies</strong> at the fair.</li>
-        <li>For each company, either <strong>get a business card</strong> or <strong>send a LinkedIn connection request</strong> to the recruiter you talked with and take a screenshot of the request.</li>
-        <li><strong>Submit photos of your business cards and/or screenshots by the due date listed in Canvas.</strong></li>
-    </ol>
-    <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px;">
-        <div style="flex: 1 1 260px; border-radius: 10px; padding: 12px; border: 1px solid #cfd8d2;">
-            <h3 style="margin: 0 0 6px 0; color: #275d38; font-size: 1.1rem;">Quick prep</h3>
-            <ul style="margin: 0; padding-left: 1.1rem;">
-                <li>Bring printed resumes and keep a PDF on your phone.</li>
-                <li>Update your LinkedIn profile and photo before the fair.</li>
-                <li>Skim each company's openings on the jobs board and write one good question for each.</li>
-            </ul>
-        </div>
-        <div style="flex: 1 1 260px; border-radius: 10px; padding: 12px; border: 1px solid #cfd8d2;">
-            <h3 style="margin: 0 0 6px 0; color: #275d38; font-size: 1.1rem;">What to wear</h3>
-            <p style="margin: 0;">Business casual at minimum: collared shirt or blouse, slacks or skirt, closed-toe shoes. Keep it neat and simple.</p>
-        </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Sales Career Fair · Spring 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#185C33;--wolverine:#008A40;--warm:#F2F0EB;--line:#e3e0d6;--ink:#20211f;--muted:#6b6a64}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--ink);font-family:'Barlow',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:18px 16px 24px}
+  .hero{background:var(--green);color:#fff;border-radius:14px;padding:20px 22px;text-align:center}
+  .hero h1{margin:0;font-size:28px;font-weight:700}
+  .hero p{margin:6px 0 0;font-size:16px;color:#d6e5db}
+  .count{display:inline-block;margin-top:14px;background:#fff;color:var(--green);padding:8px 16px;border-radius:9px;font-size:17px;font-weight:700}
+  h2{color:var(--green);font-size:22px;margin:22px 0 4px}
+  .note{color:var(--muted);font-size:15px;margin:0 0 12px;line-height:1.45}
+  .note a{color:var(--wolverine);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;text-align:center;text-decoration:none;color:inherit}
+  .card:hover{border-color:var(--wolverine);box-shadow:0 2px 10px rgba(0,88,61,.12)}
+  .card .logo{height:44px;display:flex;align-items:center;justify-content:center}
+  .card .logo img{max-height:44px;max-width:130px;height:auto;width:auto;display:block}
+  .card .crop{overflow:hidden;display:block}
+  .card .crop img{max-width:none;max-height:none;display:block}
+  .card .name{font-size:16px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .card .hires{font-size:13px;color:var(--muted);line-height:1.3}
+  .card .go{font-size:12.5px;font-weight:600;color:var(--wolverine)}
+  .card.new{border:2px solid var(--wolverine);position:relative}
+  .card.new::before{content:"NEW";position:absolute;top:-9px;right:8px;font-size:10.5px;letter-spacing:.06em;color:#fff;background:var(--wolverine);border-radius:4px;padding:1px 5px}
+  .foot{margin-top:18px;font-size:13.5px;color:var(--muted);text-align:center}
+  @media (max-width:560px){.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>B2B Sales Career Fair</h1>
+    <p>Tuesday, Feb 23, 2027 · 11:00 am–1:00 pm · KB 401 (Keller Building, fourth floor)</p>
+    <div class="count" id="count"></div>
+  </div>
+
+  <h2>Employers signed up so far</h2>
+  <p class="note">Every employer is hiring for internships, part-time, or full-time roles. Click a company to see its careers page, or browse current openings on the <a href="https://sites.google.com/view/uvu-b2bsales-jobs-and-interns" target="_blank" rel="noopener">B2B Sales Jobs Board</a>.</p>
+  <div class="grid" id="grid"></div>
+
+  <p class="foot" id="updated"></p>
 </div>
+
+<script>
+/* =====================================================================
+   EDIT HERE. One line per employer, in any order (the page sorts A–Z).
+   name:  company name (required; shown only when there's no logo)
+   url:   careers page (optional)
+   logo:  image link (optional)
+   crop:  [width, height] in pixels to trim a logo's extra space (optional),
+          e.g. crop:[130,47] shows the top 47px of the logo at 130px wide
+   hires: short note, e.g. "Interns and full-time BDRs" (optional)
+   added: date they signed up, "YYYY-MM-DD" (optional; shows NEW for 7 days)
+   ===================================================================== */
+const UPDATED  = "December 18, 2026";
+const EXPECTED = 15;   // "We expect at least ___ employers"
+
+const EMPLOYERS = [
+  { name:"ADP", url:"https://jobs.adp.com/en/", logo:"https://banner2.cleanpng.com/20180201/peq/av2nw4zix.webp" },
+  { name:"Consolidated Electrical Distributors (CED)", url:"https://cedcareers.com/", logo:"https://cedfortmyers.com/wp-content/uploads/2016/05/ced.png" },
+  { name:"Dandy", url:"https://www.meetdandy.com/careers/", logo:"https://dh1bsjhakq06i.cloudfront.net/dandylogo.jpg" },
+  { name:"Fastenal", url:"https://careers.fastenal.com/", logo:"https://upload.wikimedia.org/wikipedia/commons/2/21/Fastenal_logo.svg" },
+  { name:"MarketStar", url:"https://marketstar.com/careers", logo:"https://www.marketstar.com/hs-fs/hubfs/MarketStar%2021%20logo@2x.png?width=693&height=94&name=MarketStar%2021%20logo@2x.png" },
+  { name:"Northwestern Mutual", url:"https://www.northwesternmutual.com/careers/", logo:"https://scaledagile.com/wp-content/uploads/2023/09/Northeastern-Mutual-Logo.png" },
+  { name:"Podium", url:"https://www.podium.com/careers", logo:"https://www.freelogovectors.net/wp-content/uploads/2020/11/podium-logo.png" },
+  { name:"Rust Automation & Controls", url:"https://ats.rippling.com/rust-automation-controls/jobs", logo:"https://cdn-images.yodify.com/sellerimages/rX3KZ/Satellitelogo/shop-rustco-com.png", crop:[110,34], added:"2026-12-18" },
+  { name:"Wavetronix", url:"https://wavetronix.breezy.hr/", logo:"https://images.squarespace-cdn.com/content/v1/5f6d1cfd62041410e7d9cbdd/1612846747120-VOD8QU679W1WNG08DBYQ/grqewgwegfwqergwerq.png" },
+  { name:"Wesco", url:"https://www.wesco.com/us/en/our-company/careers/work-at-wesco.html", logo:"https://upload.wikimedia.org/wikipedia/commons/b/b0/WESCO_International_logo.svg" }
+];
+/* ======================= END OF EDITABLE PART ======================= */
+
+const esc = s => String(s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver'}).format(new Date());
+const daysAgo = iso => (new Date(today+"T12:00:00Z") - new Date(iso+"T12:00:00Z")) / 86400000;
+
+const list = [...EMPLOYERS].sort((a,b) => a.name.localeCompare(b.name, 'en', {sensitivity:'base'}));
+document.getElementById('count').textContent =
+  list.length + " employers signed up so far · expecting at least " + EXPECTED;
+
+document.getElementById('grid').innerHTML = list.map(e => {
+  const isNew = e.added && daysAgo(e.added) >= 0 && daysAgo(e.added) <= 7;
+  const tag = e.url ? 'a' : 'div';
+  const href = e.url ? ' href="'+esc(e.url)+'" target="_blank" rel="noopener" title="'+esc(e.name)+' careers"' : '';
+  let top;
+  if (e.logo && e.crop) {
+    top = '<div class="logo"><span class="crop" style="width:'+e.crop[0]+'px;height:'+e.crop[1]+'px"><img style="width:'+e.crop[0]+'px" src="'+esc(e.logo)+'" alt="'+esc(e.name)+'"></span></div>';
+  } else if (e.logo) {
+    top = '<div class="logo"><img src="'+esc(e.logo)+'" alt="'+esc(e.name)+'"></div>';
+  } else {
+    top = '<div class="name">'+esc(e.name)+'</div>';
+  }
+  return '<'+tag+' class="card'+(isNew?' new':'')+'"'+href+'>' + top
+    + (e.hires ? '<div class="hires">'+esc(e.hires)+'</div>' : '')
+    + (e.url ? '<div class="go">Careers page →</div>' : '')
+    + '</'+tag+'>';
+}).join('');
+
+document.getElementById('updated').textContent = 'Last updated ' + UPDATED + '.';
+</script>
+</body>
+</html>
