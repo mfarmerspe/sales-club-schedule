@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B Sales Career Fair · Spring 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#185C33;--wolverine:#008A40;--warm:#F2F0EB;--line:#e3e0d6;--ink:#20211f;--muted:#6b6a64}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--warm);color:var(--ink);font-family:'Barlow',system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:18px 16px 24px}
+  .hero{background:var(--green);color:#fff;border-radius:14px;padding:20px 22px;text-align:center}
+  .hero h1{margin:0;font-size:28px;font-weight:700}
+  .hero p{margin:6px 0 0;font-size:16px;color:#d6e5db}
+  .count{display:inline-block;margin-top:14px;background:#fff;color:var(--green);padding:8px 16px;border-radius:9px;font-size:17px;font-weight:700}
+  h2{color:var(--green);font-size:22px;margin:22px 0 4px}
+  .note{color:var(--muted);font-size:15px;margin:0 0 12px;line-height:1.45}
+  .note a{color:var(--wolverine);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:104px;text-decoration:none;color:inherit}
+  .card:hover{border-color:var(--wolverine);box-shadow:0 2px 10px rgba(0,88,61,.12)}
+  .card .logo{height:46px;display:flex;align-items:center}
+  .card .logo img{max-height:42px;max-width:150px;height:auto;width:auto;display:block}
+  .card .name{font-size:17px;font-weight:700;line-height:1.2;color:var(--ink)}
+  .card .hires{font-size:13.5px;color:var(--muted);line-height:1.3}
+  .card .go{font-size:13.5px;font-weight:600;color:var(--wolverine)}
+  .card.new{border:2px solid var(--wolverine)}
+  .card.new .name::after{content:"NEW";margin-left:6px;font-size:11px;letter-spacing:.06em;color:#fff;background:var(--wolverine);border-radius:4px;padding:1px 6px;vertical-align:3px}
+  .foot{margin-top:18px;font-size:13.5px;color:var(--muted);text-align:center}
+  @media (max-width:560px){.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>B2B Sales Career Fair</h1>
+    <p>Tuesday, Feb 23, 2027 · 11:00 am–1:00 pm · KB 401 (Keller Building, fourth floor)</p>
+    <div class="count" id="count"></div>
+  </div>
+
+  <h2>Employers signed up so far</h2>
+  <p class="note">Every employer is hiring for internships, part-time, or full-time roles. Click a company to see its careers page, or browse current openings on the <a href="https://sites.google.com/view/uvu-b2bsales-jobs-and-interns" target="_blank" rel="noopener">B2B Sales Jobs Board</a>.</p>
+  <div class="grid" id="grid"></div>
+
+  <p class="foot" id="updated"></p>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT HERE. One line per employer, in any order (the page sorts A–Z).
+   name:  company name (required)
+   url:   careers page (optional)
+   logo:  image link (optional; leave out to show just the name)
+   hires: short note, e.g. "Interns and full-time BDRs" (optional)
+   added: date they signed up, "YYYY-MM-DD" (optional; shows NEW for 7 days)
+   ===================================================================== */
+const UPDATED  = "December 18, 2026";
+const EXPECTED = 15;   // "We expect at least ___ employers"
+
+const EMPLOYERS = [
+  { name:"ADP", url:"https://jobs.adp.com/en/" },
+  { name:"Consolidated Electrical Distributors (CED)", url:"https://cedcareers.com/" },
+  { name:"Dandy", url:"https://www.meetdandy.com/careers/" },
+  { name:"Fastenal", url:"https://careers.fastenal.com/", logo:"https://upload.wikimedia.org/wikipedia/commons/2/21/Fastenal_logo.svg" },
+  { name:"MarketStar", url:"https://marketstar.com/careers" },
+  { name:"Northwestern Mutual", url:"https://www.northwesternmutual.com/careers/", logo:"https://scaledagile.com/wp-content/uploads/2023/09/Northeastern-Mutual-Logo.png" },
+  { name:"Podium", url:"https://www.podium.com/careers", logo:"https://www.freelogovectors.net/wp-content/uploads/2020/11/podium-logo.png" },
+  { name:"Wavetronix", url:"https://wavetronix.breezy.hr/" },
+  { name:"Wesco", url:"https://www.wesco.com/us/en/our-company/careers/work-at-wesco.html", logo:"https://upload.wikimedia.org/wikipedia/commons/b/b0/WESCO_International_logo.svg" }
+];
+/* ======================= END OF EDITABLE PART ======================= */
+
+const esc = s => String(s||"").replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Denver'}).format(new Date());
+const daysAgo = iso => (new Date(today+"T12:00:00Z") - new Date(iso+"T12:00:00Z")) / 86400000;
+
+const list = [...EMPLOYERS].sort((a,b) => a.name.localeCompare(b.name, 'en', {sensitivity:'base'}));
+document.getElementById('count').textContent =
+  list.length + " employers signed up so far · expecting at least " + EXPECTED;
+
+document.getElementById('grid').innerHTML = list.map(e => {
+  const isNew = e.added && daysAgo(e.added) >= 0 && daysAgo(e.added) <= 7;
+  const tag = e.url ? 'a' : 'div';
+  const href = e.url ? ' href="'+esc(e.url)+'" target="_blank" rel="noopener"' : '';
+  return '<'+tag+' class="card'+(isNew?' new':'')+'"'+href+'>'
+    + '<div>' + (e.logo ? '<div class="logo"><img src="'+esc(e.logo)+'" alt=""></div>' : '')
+    + '<div class="name">'+esc(e.name)+'</div>'
+    + (e.hires ? '<div class="hires">'+esc(e.hires)+'</div>' : '') + '</div>'
+    + (e.url ? '<div class="go">Careers page →</div>' : '')
+    + '</'+tag+'>';
+}).join('');
+
+document.getElementById('updated').textContent = 'Last updated ' + UPDATED + '.';
+</script>
+</body>
+</html>
