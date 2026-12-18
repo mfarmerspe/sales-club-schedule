@@ -105,12 +105,18 @@ document.getElementById('grid').innerHTML = list.map(e => {
 
 document.getElementById('updated').textContent = 'Last updated ' + UPDATED + '.';
 
-/* Ask Canvas to size the frame to fit this page (ignored anywhere it isn't supported). */
+/* Ask Canvas to size the frame to fit this page's content (ignored anywhere it isn't supported).
+   Measures only the content (not the frame), and only re-sends when the content height or the
+   frame's width actually changes, so it can't keep growing. */
+let lastH = 0, lastW = window.innerWidth;
 function sendHeight(){
-  try { parent.postMessage(JSON.stringify({subject:'lti.frameResize', height: document.documentElement.scrollHeight + 4}), '*'); } catch(e) {}
+  const h = Math.ceil(document.querySelector('.wrap').getBoundingClientRect().height);
+  if (Math.abs(h - lastH) < 2) return;
+  lastH = h;
+  try { parent.postMessage(JSON.stringify({subject:'lti.frameResize', height: h}), '*'); } catch(e) {}
 }
 window.addEventListener('load', sendHeight);
-window.addEventListener('resize', sendHeight);
+window.addEventListener('resize', () => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; sendHeight(); } });
 document.querySelectorAll('img').forEach(img => img.addEventListener('load', sendHeight));
 sendHeight();
 </script>
