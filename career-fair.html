@@ -104,6 +104,15 @@ document.getElementById('grid').innerHTML = list.map(e => {
 }).join('');
 
 document.getElementById('updated').textContent = 'Last updated ' + UPDATED + '.';
+
+/* Ask Canvas to size the frame to fit this page (ignored anywhere it isn't supported). */
+function sendHeight(){
+  try { parent.postMessage(JSON.stringify({subject:'lti.frameResize', height: document.documentElement.scrollHeight + 4}), '*'); } catch(e) {}
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+document.querySelectorAll('img').forEach(img => img.addEventListener('load', sendHeight));
+sendHeight();
 </script>
 </body>
 </html>
